@@ -1,0 +1,105 @@
+# ============================================================
+# Personal Learning and Skill-Gap Analysis Agent - .gitignore
+# ============================================================
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+backend/.env
+frontend/.env
+*.env
+*.pem
+*.key
+*credentials*.json
+*secret*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.pyo
+
+# --- Virtual Environments ---
+venv/
+env/
+.venv/
+backend/.venv/
+frontend/.venv/
+ENV/
+.conda/
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- Testing & Coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.tox/
+
+# --- IDE & Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Databases ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Audio Recordings (personal voice files) ---
+backend/data/audio_recordings/
+*.wav
+*.mp3
+*.m4a
+*.webm
+*.ogg
+
+# --- Data (generated/user-uploaded, large files) ---
+backend/data/vector_store/chroma/
+backend/data/raw_documents/*
+backend/data/processed_chunks/*
+
+# Keep directory structure with .gitkeep
+!backend/data/vector_store/.gitkeep
+!backend/data/processed_chunks/.gitkeep
+!backend/data/raw_documents/.gitkeep
+
+# --- ML Models (binary, can be regenerated) ---
+backend/models/scoring_model.joblib
+*.joblib
+*.pkl
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# Keep directory structure with .gitkeep
+!backend/models/.gitkeep
+
+# --- Node / Frontend (if applicable) ---
+node_modules/
+
+# --- Misc ---
+*.log
+*.tmp
+*.bak
