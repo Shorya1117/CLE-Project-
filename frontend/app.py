@@ -41,7 +41,10 @@ if "user_email" not in st.session_state:
 if "current_page" not in st.session_state:
     st.session_state.current_page = "upload"
 if "api_base_url" not in st.session_state:
-    st.session_state.api_base_url = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
+    default_api_url = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
+    if "API_BASE_URL" in st.secrets:
+        default_api_url = st.secrets["API_BASE_URL"]
+    st.session_state.api_base_url = default_api_url.rstrip("/")
 if "admin_mode" not in st.session_state:
     st.session_state.admin_mode = False
 if "admin_token" not in st.session_state:
